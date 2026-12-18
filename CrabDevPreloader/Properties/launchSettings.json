@@ -1,0 +1,12 @@
+{
+    "profiles": {
+        "Install": {
+            "commandName": "Executable",
+            "executablePath": "rundll32.exe"
+        },
+        "Install and Play": {
+            "commandName": "Executable",
+            "executablePath": "rundll32.exe"
+        }
+    }
+}

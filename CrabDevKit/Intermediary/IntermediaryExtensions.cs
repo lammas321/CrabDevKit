@@ -6845,10 +6845,10 @@ namespace CrabDevKit.Intermediary
 
 
         public static int[,] get_deobf_unusedIntArray(this Deobf_BlockDropBlockManager self)
-            => DimensionalArrayUtil.ToManaged2D<int>(self.field_Private_Il2CppObjectBase_0);
+            => DimensionalArrayUtil.ToManagedValues2D<int>(self.field_Private_Il2CppObjectBase_0);
 
         public static void set_deobf_unusedIntArray(this Deobf_BlockDropBlockManager self, int[,] deobf_unusedIntArray)
-            => self.field_Private_Il2CppObjectBase_0 = DimensionalArrayUtil.FromManaged2D(deobf_unusedIntArray);
+            => self.field_Private_Il2CppObjectBase_0 = DimensionalArrayUtil.FromManagedValues2D(deobf_unusedIntArray);
 
 
         public static float get_deobf_unusedFloatTwelve(this Deobf_BlockDropBlockManager self)
@@ -7575,10 +7575,10 @@ namespace CrabDevKit.Intermediary
 
 
         public static int[,] get_deobf_blockHoles(this Deobf_DeathFromAboveBlockManager self)
-            => DimensionalArrayUtil.ToManaged2D<int>(self.field_Private_Il2CppObjectBase_0);
+            => DimensionalArrayUtil.ToManagedValues2D<int>(self.field_Private_Il2CppObjectBase_0);
 
         public static void set_deobf_blockHoles(this Deobf_DeathFromAboveBlockManager self, int[,] deobf_blockHoles)
-            => self.field_Private_Il2CppObjectBase_0 = DimensionalArrayUtil.FromManaged2D(deobf_blockHoles);
+            => self.field_Private_Il2CppObjectBase_0 = DimensionalArrayUtil.FromManagedValues2D(deobf_blockHoles);
 
 
         public static float get_deobf_slowSpeed(this Deobf_DeathFromAboveBlockManager self)
@@ -7644,10 +7644,10 @@ namespace CrabDevKit.Intermediary
     public static class Deobf_DeathFromAboveVoxelRendererHelperExtensions
     {
         public static int[,] get_deobf_2dGrid(this Deobf_DeathFromAboveVoxelRendererHelper self)
-            => DimensionalArrayUtil.ToManaged2D<int>(self.field_Private_Il2CppObjectBase_0);
+            => DimensionalArrayUtil.ToManagedValues2D<int>(self.field_Private_Il2CppObjectBase_0);
 
         public static void set_deobf_2dGrid(this Deobf_DeathFromAboveVoxelRendererHelper self, int[,] deobf_2dGrid)
-            => self.field_Private_Il2CppObjectBase_0 = DimensionalArrayUtil.FromManaged2D(deobf_2dGrid);
+            => self.field_Private_Il2CppObjectBase_0 = DimensionalArrayUtil.FromManagedValues2D(deobf_2dGrid);
 
 
         public static Deobf_DeathFromAboveVoxelRendererHelper_Deobf_FacePosition[] get_deobf_facePositionAtDirection(this Deobf_DeathFromAboveVoxelRendererHelper self)
@@ -7670,7 +7670,7 @@ namespace CrabDevKit.Intermediary
 
 
         public static void Deobf_Set2dGrid(this Deobf_DeathFromAboveVoxelRendererHelper self, int[,] grid)
-            => self.Method_Public_Void_Il2CppObjectBase_10(DimensionalArrayUtil.FromManaged2D(grid));
+            => self.Method_Public_Void_Il2CppObjectBase_10(DimensionalArrayUtil.FromManagedValues2D(grid));
 
 
         public static int Deobf_GetValueAtGridPosition(this Deobf_DeathFromAboveVoxelRendererHelper self, int x, int y)

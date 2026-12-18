@@ -1,0 +1,9 @@
+{
+    "name": "CrabDevKit",
+    "version_number": "1.5.0",
+    "description": "A utility mod and preloader that improves the experience for mod makers.",
+    "website_url": "https://github.com/lammas321/CrabDevKit/",
+    "dependencies": [
+        "BepInEx-BepInExPack_CrabGame-6.0.577"
+    ]
+}

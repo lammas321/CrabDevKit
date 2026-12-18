@@ -5,9 +5,13 @@ VisualStudioVersion = 17.8.34511.84
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrabDevKit", "CrabDevKit.csproj", "{383840CB-D2BE-4D60-9823-2801FEC70A4B}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CrabDevKit.Analyzers", "Analyzers\CrabDevKit.Analyzers.csproj", "{5C478FF8-5779-4EDA-8465-EE6C168964EF}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{6B922B73-99ED-4763-B48F-EF63BFFE133D}"
 	ProjectSection(SolutionItems) = preProject
-		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		Build\CrabMod.targets = Build\CrabMod.targets
+		NuGet.Config = NuGet.Config
 	EndProjectSection
 EndProject
 Global
@@ -20,6 +24,10 @@ Global
 		{383840CB-D2BE-4D60-9823-2801FEC70A4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{383840CB-D2BE-4D60-9823-2801FEC70A4B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{383840CB-D2BE-4D60-9823-2801FEC70A4B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C478FF8-5779-4EDA-8465-EE6C168964EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C478FF8-5779-4EDA-8465-EE6C168964EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C478FF8-5779-4EDA-8465-EE6C168964EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C478FF8-5779-4EDA-8465-EE6C168964EF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

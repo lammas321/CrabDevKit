@@ -1,49 +1,39 @@
-using BepInEx;
+﻿using BepInEx;
 using BepInEx.IL2CPP;
 using CrabDevKit.Utilities;
 using HarmonyLib;
 using System.Globalization;
 
-namespace CrabDevKit
+namespace CrabDevKit;
+
+[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
+public sealed class CrabDevKit : BasePlugin
 {
-    [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
-    public sealed class CrabDevKit : BasePlugin
+    internal static CrabDevKit Instance { get; private set; }
+
+    internal static CrabNet CrabNet { get; private set; }
+
+    public override void Load()
     {
-        internal static CrabDevKit Instance { get; private set; }
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
-        internal static CrabNet CrabNet { get; private set; }
+        Instance = this;
 
-        public override void Load()
-        {
-            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-            CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
-            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
-            CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
+        PreloaderCheck.Init();
 
-            Instance = this;
+        CrabNet = new();
+        FakeClients.Init();
 
-            CrabNet = new();
-            FakeClients.Init();
+        CrabUi.Init();
+        BundleScripts.Init();
+        BundleShaders.Init();
 
-            CrabUi.Init();
+        Harmony harmony = new(MyPluginInfo.PLUGIN_NAME);
+        harmony.PatchAll(typeof(Patches));
 
-            Harmony harmony = new(MyPluginInfo.PLUGIN_NAME);
-            harmony.PatchAll(typeof(Patches));
-
-            Log.LogInfo($"Initialized [{MyPluginInfo.PLUGIN_NAME} {MyPluginInfo.PLUGIN_VERSION}]");
-        }
-
-        internal void PromptDetourFailures()
-        {
-            foreach (string failure in CrabDevPreloader.DetourFailures.failures)
-                Prompt.Instance.NewPrompt("CrabDevKit - DetourFailures", $"<size=26>{failure}</size>");
-
-            Prompt.Instance.NewPrompt("CrabDevKit - DetourFailures", "<size=26>The most common way to fix these issue(s) is to restart your computer.\nHowever, if that doesn't help, then reach out on CrabGame+ for additional support!\n\nDiscord: <link=\"https://discord.gg/jBGMZqndT3\"><u>https://discord.gg/jBGMZqndT3</u></link></size>");
-            Prompt.Instance.prompts[^1].GetComponent<PromptPrefab>().filler.gameObject.AddComponent<LinkOpener>();
-
-            Prompt.Instance.NewPrompt("CrabDevKit - DetourFailures", $"<size=26>Detour failed for {CrabDevPreloader.DetourFailures.failures.Count} Il2Cpp method(s).\n\nYou may find the failed patches in your console or LogOutput.log, but they'll also be shown here!\n\nPress Continue for more.</size>");
-
-            CrabDevPreloader.DetourFailures.failures.Clear();
-        }
+        Log.LogInfo($"Initialized [{MyPluginInfo.PLUGIN_NAME} {BuildInfo.VERSION}]");
     }
 }
